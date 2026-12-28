@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>QEC Form Filler</title>
+<style>
+  :root { color-scheme: dark; --ink:#eee8fb; --muted:#b8abcf; --line:#493b60; --paper:#14111d; --navy:#a78bfa; --tint:#302443; --surface:#211a2c; }
+  body[data-theme="light"] { color-scheme: light; --ink:#24173f; --muted:#6b5f85; --line:#e4dbf7; --paper:#fff; --navy:#6d28d9; --tint:#f3eefe; --surface:#faf8ff; }
+  * { box-sizing: border-box; }
+  body { width: 340px; margin: 0; padding: 16px; background: var(--paper); color: var(--ink); font: 13px/1.45 "Segoe UI", system-ui, sans-serif; }
+  h1 { margin: 0; font-size: 18px; color: var(--navy); }
+  #page { margin: 2px 0 12px; color: var(--muted); }
+  section { border-top: 1px solid var(--line); padding: 10px 0; }
+  h2 { margin: 0 0 6px; font-size: 13px; }
+  label { display: inline-flex; gap: 5px; align-items: center; margin-right: 10px; }
+  select, input[type=text] { font: inherit; border: 1px solid var(--line); border-radius: 6px; padding: 5px 7px; background: var(--paper); color: inherit; }
+  input[type=text] { width: 100%; margin-bottom: 6px; }
+  input { accent-color: var(--navy); }
+  .row { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 5px; }
+  summary { cursor: pointer; font-weight: 600; }
+  details > div { margin-top: 8px; max-height: 180px; overflow-y: auto; }
+  button { width: 100%; padding: 10px; border: 1px solid var(--navy); border-radius: 6px; background: var(--navy); color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+  button.plain { background: var(--paper); color: var(--navy); }
+  button:disabled { opacity: .45; cursor: default; }
+  #status { min-height: 19px; margin: 8px 0; padding: 0; }
+  #status:not(:empty) { padding: 7px 9px; background: var(--tint); border-radius: 6px; }
+  footer { color: var(--muted); font-size: 11px; text-align: center; margin-top: 8px; }
+  [hidden] { display: none !important; }
+  header { display: flex; align-items: center; gap: 12px; margin: -16px -16px 12px; padding: 16px; background: linear-gradient(135deg, #7c3aed, #4c1d95); color: #fff; }
+  header .headcopy { flex: 1; min-width: 0; }
+  #themeToggle { width: auto; min-width: 42px; padding: 7px 10px; border-color: #ffffff70; background: #ffffff20; color: #fff; }
+  body[data-theme="dark"] h2 { color: #c4b5fd; }
+  .comment-note { color: var(--muted); font-size: 11px; margin: 2px 0 8px; }
+  #custom input { background: var(--surface); }
+  #custom input:read-only { opacity: .82; }
+  header h1 { color: #fff; }
+  header #page { margin: 0; color: #e9ddff; }
+  section { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; }
+  h2 { color: #4c1d95; }
+  button:not(.plain):hover:enabled { background: #5b21b6; }
+  :focus-visible { outline: 2px solid #8b5cf6; outline-offset: 2px; }
+</style>
+</head>
+<body>
+  <header><img src="icons/icon128.png" width="44" height="44" alt=""><div class="headcopy">
+  <h1>QEC Form Filler</h1>
+  <p id="page">Checking this tab…</p>
+  </div><button id="themeToggle" class="plain" type="button" aria-label="Toggle day and night theme" title="Toggle day/night">☾</button></header>
+
+  <section>
+    <h2>Mode</h2>
+    <label><input type="radio" name="mode" value="auto" checked>Automatic</label>
+    <label><input type="radio" name="mode" value="manual">Manual (I submit)</label>
+  </section>
+  <section id="formsBox">
+    <h2>Forms to complete</h2>
+    <label><input type="checkbox" name="forms" value="course" checked>Course</label>
+    <label><input type="checkbox" name="forms" value="teacher" checked>Teacher</label>
+    <label><input type="checkbox" name="forms" value="online" checked>Online learning</label>
+  </section>
+  <section>
+    <div class="row"><h2>Rating</h2>
+      <select id="rating"><option value="1">A, strongly agree</option><option value="2" selected>B, agree</option><option value="3">C, disagree</option><option value="4">D, strongly disagree</option></select></div>
+    <div class="row" id="delayRow"><span>Pause before each submit</span>
+      <select id="delay"><option value="0">0 seconds</option><option value="2" selected>DEFAULT · 2 seconds</option><option value="5">5 seconds</option><option value="10">10 seconds</option></select></div>
+    <details id="overridesBox" hidden><summary>Different rating per teacher or subject</summary><div id="overrides"></div></details>
+  </section>
+  <section>
+    <div class="row"><h2>Comments</h2>
+      <select id="commentMode"><option value="default">Use suggested comments</option><option value="custom">Customize comments</option></select></div>
+    <p class="comment-note" id="commentNote">Suggested comments are shown below. Choose “Customize comments” to edit them.</p>
+    <div id="custom">
+      <input type="text" maxlength="100" data-form="course" data-i="0" placeholder="Course: what worked best?">
+      <input type="text" maxlength="100" data-form="course" data-i="1" placeholder="Course: improvements">
+      <input type="text" maxlength="100" data-form="course" data-i="2" placeholder="Course: same teacher next semester?">
+      <input type="text" maxlength="100" data-form="teacher" data-i="0" placeholder="Teacher: key strengths">
+      <input type="text" maxlength="100" data-form="teacher" data-i="1" placeholder="Teacher: one area to improve">
+      <input type="text" maxlength="100" data-form="teacher" data-i="2" placeholder="Teacher: take another course?">
+      <input type="text" maxlength="100" data-form="online" data-i="0" placeholder="Online: comments about instructor">
+    </div>
+  </section>
+
+  <p id="status" role="status"></p>
+  <button id="main" disabled>Auto complete</button>
+  <footer>By Faisal · Automatic mode submits without review.</footer>
+  <script src="popup.js"></script>
+</body>
+</html>
