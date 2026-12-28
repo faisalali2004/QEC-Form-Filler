@@ -3,7 +3,6 @@
 Fills the Course, Teacher and Online Learning evaluations on `portals.au.edu.pk`. It reads your subjects and teachers from the page, so it works for any student.
 
 ## What changed
-- Updated the footer credit to **By Faisal**.
 - Added a saved day/night theme toggle in the popup header.
 - Added a visible **Auto complete** launcher directly on the QEC home page (`student-perfomas.aspx`), as well as keeping the extension toolbar popup.
 - Suggested comments are visible by default. Choose **Customize comments** to edit them; switch back to **Use suggested comments** to restore the suggestions for the selected rating.
