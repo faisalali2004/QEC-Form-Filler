@@ -107,4 +107,8 @@ Users are responsible for reviewing their feedback before submission and ensurin
 
 ## License
 
-[Choose and add your preferred open-source license here.]
+This project is licensed under the **GNU General Public License v3.0 (GPL-3.0)**.
+
+You are free to use, study, modify, and distribute this software under the terms and conditions of the GPL-3.0 license.
+
+See the [LICENSE](LICENSE) file for the complete license terms.
